@@ -75,7 +75,15 @@ export function Contact() {
           </div>
 
           <div data-aos="fade-up" data-aos-delay="150" className="lg:col-span-7">
-            <div className="border border-brass/20 bg-ink-raise p-6 md:p-9 lg:p-10">
+            <div className="relative border border-brass/20 bg-ink-raise p-6 md:p-9 lg:p-10">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-3 right-3 size-4 border-t border-r border-brass/50"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-3 left-3 size-4 border-b border-l border-brass/50"
+              />
               <ContactForm />
             </div>
           </div>

@@ -10,6 +10,7 @@ import { Insights } from './components/sections/Insights'
 import { Manifesto } from './components/sections/Manifesto'
 import { Method } from './components/sections/Method'
 import { Panorama } from './components/sections/Panorama'
+import { Partners } from './components/sections/Partners'
 import { Practice } from './components/sections/Practice'
 
 export default function App() {
@@ -28,6 +29,7 @@ export default function App() {
         <Practice />
         <Panorama />
         <Method />
+        <Partners />
         <Insights />
         <Faq />
         <Contact />

@@ -2,25 +2,17 @@ import { useId, useState } from 'react'
 import { Plus } from 'lucide-react'
 import { practice } from '../../data/content'
 import { cn } from '../../utils/cn'
+import { PhotoPlate } from '../ui/PhotoPlate'
 import { SectionHeading } from '../ui/SectionHeading'
 import { SectionRule } from '../ui/SectionRule'
-
-const practicePhotos = [
-  {
-    src: '/image.jpg',
-    alt: 'Atuação prática — projeto em destaque 1',
-  },
-  {
-    src: '/imagem-2.jpeg',
-    alt: 'Atuação prática — projeto em destaque 2',
-  },
-]
 
 /**
  * Atuação: lista editorial numerada 01–04. Cada linha é um button acessível
  * (aria-expanded / aria-controls) que expande a descrição em um painel com
  * grid-template-rows animado; no desktop, hover/focus revela o teaser de uma
- * linha à direita e destaca o índice em latão. AOS apenas no cabeçalho.
+ * linha à direita e destaca o índice em latão. Duas placas fotográficas
+ * ilustrativas abrem a seção em composição assimétrica. AOS apenas no
+ * cabeçalho e nas placas.
  */
 export function Practice() {
   const [openId, setOpenId] = useState<string | null>(null)
@@ -35,10 +27,7 @@ export function Practice() {
       <SectionRule />
       <div className="container-site section-space">
         {/* Cabeçalho da secção */}
-        <div
-          data-aos="fade-up"
-          className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10"
-        >
+        <div data-aos="fade-up" className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
           <SectionHeading
             id="atuacao-title"
             eyebrow={practice.eyebrow}
@@ -51,28 +40,23 @@ export function Practice() {
           </p>
         </div>
 
-        {/* 2 Novas imagens adicionadas */}
-        <div
-          data-aos="fade-up"
-          className="mt-10 mb-10 grid grid-cols-2 gap-3 sm:mt-12 sm:mb-12 sm:gap-4 md:mt-14 md:mb-14 max-[340px]:grid-cols-1"
-        >
-          {practicePhotos.map((photo) => (
-            <figure
+        {/* Placas fotográficas ilustrativas: composição assimétrica 7/5 alinhada pela base */}
+        <div className="mt-10 grid grid-cols-12 items-end gap-3 sm:mt-12 sm:gap-4 md:mt-14">
+          {practice.photos.map((photo, index) => (
+            <div
               key={photo.src}
-              className="group relative w-full overflow-hidden border border-brass/15 bg-ink-raise"
-              style={{ aspectRatio: '16 / 10' }}
+              data-aos="fade-up"
+              data-aos-delay={index === 0 ? '0' : '120'}
+              className={cn('col-span-12', index === 0 ? 'sm:col-span-7' : 'sm:col-span-5')}
             >
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              <PhotoPlate
+                {...photo}
+                aspectClassName={cn(
+                  'aspect-[4/3]',
+                  index === 0 ? 'sm:aspect-[16/10]' : 'sm:aspect-[4/3]',
+                )}
               />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent"
-              />
-            </figure>
+            </div>
           ))}
         </div>
 
@@ -86,10 +70,7 @@ export function Practice() {
             return (
               <li
                 key={area.id}
-                className={cn(
-                  'practice-item group border-t border-brass/15',
-                  isOpen && 'is-open',
-                )}
+                className={cn('practice-item group border-t border-brass/15', isOpen && 'is-open')}
               >
                 <h3>
                   <button
@@ -119,11 +100,7 @@ export function Practice() {
                           isOpen && 'rotate-45 border-brass bg-brass text-ink',
                         )}
                       >
-                        <Plus
-                          className="size-3.5 sm:size-4"
-                          strokeWidth={1.5}
-                          aria-hidden="true"
-                        />
+                        <Plus className="size-3.5 sm:size-4" strokeWidth={1.5} aria-hidden="true" />
                       </span>
                     </span>
                   </button>

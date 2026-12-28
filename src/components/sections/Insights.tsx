@@ -45,7 +45,7 @@ export function Insights() {
         <ul className="mt-12 grid gap-x-8 gap-y-12 md:mt-16 md:grid-cols-3">
           {insights.articles.map((article, index) => (
             <li key={article.id} data-aos="fade-up" data-aos-delay={index * 100}>
-              <article className="flex h-full flex-col border-t border-brass/25 pt-6">
+              <article className="flex h-full flex-col border-t border-brass/25 pt-6 transition-colors duration-300 hover:border-brass/60">
                 <div className="flex items-center justify-between gap-3">
                   <span className="font-mono text-[0.65rem] tracking-[0.18em] text-brass uppercase">
                     {article.category}

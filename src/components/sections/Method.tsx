@@ -1,33 +1,20 @@
 import type { CSSProperties } from 'react'
 import { method } from '../../data/content'
+import { PhotoPlate } from '../ui/PhotoPlate'
 import { SectionHeading } from '../ui/SectionHeading'
 import { SectionRule } from '../ui/SectionRule'
-
-const methodPhotos = [
-  {
-    src: '/image-3.jpg',
-    alt: 'Aplicação prática do método — etapa 1',
-  },
-  {
-    src: '/image-4.jpg',
-    alt: 'Aplicação prática do método — etapa 2',
-  },
-]
 
 /**
  * Método: no desktop, o título fica sticky à esquerda e os quatro cartões
  * empilham à direita com position: sticky (top 96px + i*16px), cada um com um
  * leve scale de profundidade (até 0.98). Empilhamento 100% CSS, sem AOS.
+ * Duas placas fotográficas ilustrativas abrem a coluna dos cartões.
  */
 export function Method() {
   const total = method.steps.length
 
   return (
-    <section
-      id="metodo"
-      aria-labelledby="metodo-title"
-      className="relative overflow-x-clip bg-ink"
-    >
+    <section id="metodo" aria-labelledby="metodo-title" className="relative overflow-x-clip bg-ink">
       <SectionRule />
       <div className="container-site section-space">
         <div className="grid gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-10">
@@ -50,25 +37,10 @@ export function Method() {
 
           {/* Coluna direita: 2 fotos + cartões do método */}
           <div className="flex flex-col gap-6 sm:gap-8 lg:col-span-7 lg:gap-10 lg:pb-[10vh]">
-            {/* 2 Fotos adicionadas da pasta public */}
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 max-[340px]:grid-cols-1">
-              {methodPhotos.map((photo) => (
-                <figure
-                  key={photo.src}
-                  className="group relative w-full overflow-hidden border border-brass/15 bg-ink-raise"
-                  style={{ aspectRatio: '4 / 3' }}
-                >
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent"
-                  />
-                </figure>
+            {/* Placas fotográficas ilustrativas em duas colunas iguais */}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+              {method.photos.map((photo) => (
+                <PhotoPlate key={photo.src} {...photo} aspectClassName="aspect-[3/2]" />
               ))}
             </div>
 
@@ -76,7 +48,7 @@ export function Method() {
               {method.steps.map((step, index) => (
                 <li
                   key={step.index}
-                  className="method-card relative flex min-h-0 flex-col justify-between gap-6 border border-brass/15 bg-ink-raise p-5 sm:min-h-[15.5rem] sm:gap-8 sm:p-7 md:min-h-[17.5rem] md:p-8 lg:!sticky lg:!top-auto lg:min-h-[19rem] lg:p-10 lg:transform-none"
+                  className="method-card relative flex min-h-0 flex-col justify-between gap-6 border border-brass/15 bg-ink-raise p-5 sm:min-h-[15.5rem] sm:gap-8 sm:p-7 md:min-h-[17.5rem] md:p-8 lg:min-h-[19rem] lg:p-10"
                   style={
                     {
                       '--stack-index': index,
@@ -89,10 +61,7 @@ export function Method() {
                       <span className="font-display text-[1.75rem] leading-none text-brass italic sm:text-[2rem] md:text-[2.2rem]">
                         {step.index}
                       </span>
-                      <span
-                        aria-hidden="true"
-                        className="h-px flex-1 bg-brass/20"
-                      />
+                      <span aria-hidden="true" className="h-px flex-1 bg-brass/20" />
                       <span className="shrink-0 font-mono text-[0.58rem] tracking-[0.14em] text-ivory/55 uppercase sm:text-[0.62rem] sm:tracking-[0.18em]">
                         Etapa {step.index}
                       </span>
@@ -111,10 +80,7 @@ export function Method() {
               ))}
 
               {/* Espaço extra (apenas desktop) para o último cartão permanecer fixo por mais tempo */}
-              <li
-                aria-hidden="true"
-                className="hidden lg:block lg:h-[24vh] xl:h-[30vh]"
-              />
+              <li aria-hidden="true" className="hidden lg:block lg:h-[24vh] xl:h-[30vh]" />
             </ol>
           </div>
         </div>

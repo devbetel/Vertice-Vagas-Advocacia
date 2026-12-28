@@ -82,11 +82,41 @@ export type PracticeArea = {
   topics: string[]
 }
 
+export type EditorialPhoto = {
+  src: string
+  alt: string
+  index: string
+  label: string
+  caption: string
+  width: number
+  height: number
+}
+
 export const practice = {
   eyebrow: 'Atuação',
   title: 'Quatro frentes, uma leitura de negócio.',
   intro:
     'Da rotina societária à negociação de contratos, cada frente é conduzida com o mesmo cuidado: entender o contexto antes de recomendar o caminho.',
+  photos: [
+    {
+      src: '/image.jpg',
+      alt: 'Três profissionais reunidos em um escritório analisam documentos diante de um notebook.',
+      index: '01',
+      label: 'Reunião de trabalho',
+      caption: 'Leitura de contrato e alinhamento de escopo',
+      width: 1200,
+      height: 675,
+    },
+    {
+      src: '/imagem-2.jpeg',
+      alt: 'Advogado de óculos fala ao microfone durante uma audiência, com um notebook à sua frente.',
+      index: '02',
+      label: 'Contencioso',
+      caption: 'Preparação de sustentação oral',
+      width: 860,
+      height: 573,
+    },
+  ] satisfies EditorialPhoto[],
   areas: [
     {
       id: 'societario',
@@ -171,6 +201,26 @@ export const method = {
   intro:
     'Quatro etapas para organizar o trabalho jurídico antes que ele vire urgência. O mesmo roteiro vale para um contrato pontual ou para uma relação societária inteira.',
   aside: 'Etapas 01 a 04',
+  photos: [
+    {
+      src: '/image-3.jpg',
+      alt: 'Duas pessoas de traje social revisam documentos em uma mesa com livros jurídicos, martelo e balança.',
+      index: '01',
+      label: 'Diagnóstico',
+      caption: 'Análise de documentos e contexto',
+      width: 1500,
+      height: 999,
+    },
+    {
+      src: '/image-4.jpg',
+      alt: 'Três pessoas conversam ao redor de uma mesa em uma sala com estantes de livros jurídicos.',
+      index: '02',
+      label: 'Estruturação',
+      caption: 'Alternativas antes da decisão',
+      width: 744,
+      height: 391,
+    },
+  ] satisfies EditorialPhoto[],
   steps: [
     {
       index: '01',

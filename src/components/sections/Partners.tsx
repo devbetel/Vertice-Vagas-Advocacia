@@ -35,6 +35,10 @@ export function Partners() {
                   <div className="relative aspect-[4/5] overflow-hidden border border-brass/40 bg-ink-raise transition-colors duration-300 group-hover:border-brass/75">
                     <span
                       aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_115%,rgb(198_156_95/0.18),transparent_62%)]"
+                    />
+                    <span
+                      aria-hidden="true"
                       className="absolute top-3 left-3 size-4 border-t border-l border-brass/70"
                     />
                     <span
