@@ -1,0 +1,6 @@
+dist
+node_modules
+package-lock.json
+public/og-vertice-vargas.jpg
+public/favicon.svg
+.cache

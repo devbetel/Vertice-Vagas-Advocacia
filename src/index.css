@@ -1,0 +1,658 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Tema Vértice & Vargas — tinta, marfim e latão
+   --------------------------------------------------------------------------- */
+@theme {
+  --font-display: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --color-ink: #0c0d0b;
+  --color-ink-raise: #121411;
+  --color-ivory: #f1ebdd;
+  --color-brass: #c69c5f;
+  --color-paper: #efe9db;
+  --color-danger: #f4b6a0;
+  --color-danger-line: #e29176;
+
+  --ease-clause: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --header-height: 72px;
+  color-scheme: dark;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+    overflow-x: clip;
+    background-color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: clip;
+    background-color: var(--color-ink);
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.65;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 1.0625rem;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--color-ivory);
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-brass);
+    color: var(--color-ink);
+  }
+
+  button,
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Layout e tipografia utilitária
+   --------------------------------------------------------------------------- */
+.container-site {
+  width: 100%;
+  max-width: 1368px;
+  margin-inline: auto;
+  padding-inline: 22px;
+}
+
+@media (min-width: 768px) {
+  .container-site {
+    padding-inline: 48px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-site {
+    padding-inline: 64px;
+  }
+}
+
+.section-space {
+  padding-block: 4.75rem;
+}
+
+@media (min-width: 768px) {
+  .section-space {
+    padding-block: 6rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-space {
+    padding-block: 8rem;
+  }
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* Sobre o papel, o anel de foco usa tinta (latão não tem contraste suficiente) */
+.paper-surface :focus-visible {
+  outline-color: var(--color-ink);
+}
+
+/* Link "pular para o conteúdo" */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.65rem 1.25rem;
+  border: 1px solid var(--color-brass);
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  transform: translateY(-220%);
+  transition: transform 0.25s var(--ease-clause);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Grão sutil de papel (feTurbulence) sobre toda a página */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* ---------------------------------------------------------------------------
+   Links, botões e microinterações
+   --------------------------------------------------------------------------- */
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.35rem;
+  color: rgb(241 235 221 / 0.7);
+  font-size: 0.9063rem;
+  line-height: 1.2;
+  transition: color 0.2s ease;
+}
+
+.nav-link::after,
+.link-underline::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background-color: var(--color-brass);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s var(--ease-clause);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--color-ivory);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.link-underline {
+  position: relative;
+  display: inline;
+  padding-bottom: 0.14em;
+  transition: color 0.2s ease;
+}
+
+.ghost-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-bottom: 0.4rem;
+  color: rgb(241 235 221 / 0.82);
+  font-size: 0.95rem;
+  line-height: 1.2;
+  transition: color 0.2s ease;
+}
+
+.ghost-link::before,
+.ghost-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  transform-origin: left center;
+}
+
+.ghost-link::before {
+  background-color: rgb(198 156 95 / 0.28);
+}
+
+.ghost-link::after {
+  background-color: var(--color-brass);
+  transform: scaleX(0);
+  transition: transform 0.25s var(--ease-clause);
+}
+
+.ghost-link:hover,
+.ghost-link:focus-visible {
+  color: var(--color-ivory);
+}
+
+.ghost-link:hover::after,
+.ghost-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.btn-solid,
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.85rem 1.55rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn-solid {
+  border: 1px solid var(--color-ivory);
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+}
+
+.btn-solid:hover {
+  background-color: #ffffff;
+  transform: scale(1.02);
+}
+
+.btn-outline {
+  border: 1px solid rgb(198 156 95 / 0.45);
+  background-color: transparent;
+  color: var(--color-ivory);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-brass);
+  background-color: var(--color-brass);
+  color: var(--color-ink);
+  transform: scale(1.02);
+}
+
+.btn-solid:active,
+.btn-outline:active {
+  transform: scale(0.97);
+}
+
+.btn-outline.btn-sm {
+  min-height: 2.5rem;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.85rem;
+}
+
+.arrow-chip.arrow-chip-sm {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+/* Seta em círculo: gira e desloca 2px no hover/focus do grupo */
+.arrow-chip {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  flex-shrink: 0;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  transition: transform 0.2s ease;
+}
+
+.group:hover .arrow-chip,
+.group:focus-visible .arrow-chip {
+  transform: translate(2px, -2px) rotate(45deg);
+}
+
+.btn-solid .arrow-chip,
+.btn-outline .arrow-chip {
+  width: 1.65rem;
+  height: 1.65rem;
+  border-color: rgb(12 13 11 / 0.25);
+}
+
+/* ---------------------------------------------------------------------------
+   Hero: § gigante em contorno
+   --------------------------------------------------------------------------- */
+.hero {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.hero-section-mark-wrap {
+  position: absolute;
+  top: 48%;
+  right: -0.05em;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  transform: translateY(-50%);
+}
+
+.hero-section-mark {
+  display: block;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(280px, 40vw, 680px);
+  font-weight: 400;
+  line-height: 0.78;
+  opacity: 0.16;
+  -webkit-text-stroke: 1px var(--color-brass);
+}
+
+.cta-mark {
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(280px, 32vw, 520px);
+  line-height: 0.78;
+  opacity: 0.12;
+  -webkit-text-stroke: 1px var(--color-brass);
+}
+
+@media (max-width: 767px) {
+  .hero-section-mark-wrap {
+    top: 41%;
+    right: -0.3em;
+  }
+
+  .hero-section-mark {
+    font-size: clamp(280px, 82vw, 440px);
+    opacity: 0.13;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Manifesto: revelação palavra por palavra
+   --------------------------------------------------------------------------- */
+.reveal-word {
+  opacity: 0.18;
+}
+
+/* ---------------------------------------------------------------------------
+   Atuação: teaser de uma linha no hover/focus (desktop)
+   --------------------------------------------------------------------------- */
+.practice-teaser {
+  opacity: 1;
+  transition:
+    opacity 0.25s ease,
+    transform 0.4s var(--ease-clause);
+}
+
+@media (min-width: 1024px) {
+  .practice-teaser {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  .practice-item:not(.is-open):hover .practice-teaser,
+  .practice-item:not(.is-open):focus-within .practice-teaser {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Método: cartões empilhados com position: sticky (CSS apenas)
+   --------------------------------------------------------------------------- */
+.method-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .method-stack {
+    gap: 1.75rem;
+  }
+
+  .method-card {
+    position: sticky;
+    top: calc(96px + var(--stack-index, 0) * 16px);
+    transform: scale(var(--stack-scale, 1));
+    transform-origin: top center;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Acordeões (Atuação, Dúvidas) com grid-template-rows animado
+   --------------------------------------------------------------------------- */
+.collapse-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--ease-clause);
+}
+
+.collapse-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+.collapse-panel > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.collapse-inner {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.45s var(--ease-clause);
+}
+
+.collapse-panel[data-open='true'] .collapse-inner {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Diálogos e menu mobile
+   --------------------------------------------------------------------------- */
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dialog-overlay {
+  animation: overlay-in 0.25s ease-out both;
+}
+
+.dialog-panel {
+  animation: panel-in 0.35s var(--ease-clause) both;
+}
+
+.menu-overlay {
+  animation: overlay-in 0.22s ease-out both;
+}
+
+.menu-content {
+  animation: menu-in 0.4s var(--ease-clause) both;
+}
+
+/* ---------------------------------------------------------------------------
+   Formulário de contato
+   --------------------------------------------------------------------------- */
+.field-input {
+  width: 100%;
+  border: 1px solid rgb(198 156 95 / 0.24);
+  border-radius: 2px;
+  background-color: rgb(12 13 11 / 0.6);
+  padding: 0.8rem 0.95rem;
+  color: var(--color-ivory);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.field-input::placeholder {
+  color: rgb(241 235 221 / 0.42);
+}
+
+.field-input:hover {
+  border-color: rgb(198 156 95 / 0.42);
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: var(--color-brass);
+  background-color: rgb(18 20 17 / 0.92);
+  box-shadow: 0 0 0 1px rgb(198 156 95 / 0.5);
+}
+
+.field-input[aria-invalid='true'] {
+  border-color: var(--color-danger-line);
+}
+
+.field-input[aria-invalid='true']:focus {
+  border-color: var(--color-danger-line);
+  box-shadow: 0 0 0 1px var(--color-danger-line);
+}
+
+.field-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.field-input:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-ivory);
+  transition: background-color 9999s ease-out;
+}
+
+select.field-input {
+  appearance: none;
+  padding-right: 2.6rem;
+}
+
+select.field-input.is-placeholder {
+  color: rgb(241 235 221 / 0.45);
+}
+
+select.field-input option {
+  color: var(--color-ivory);
+}
+
+/* ---------------------------------------------------------------------------
+   Acessibilidade: prefers-reduced-motion
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Nada pode ficar invisível quando AOS e revelações são desligados */
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .reveal-word {
+    opacity: 1 !important;
+  }
+
+  /* Com movimento reduzido, o manifesto vira um bloco fluido (sem trilha de 220vh) */
+  .reveal-track {
+    height: auto !important;
+  }
+
+  .reveal-sticky {
+    position: static !important;
+    height: auto !important;
+    padding-block: 3rem;
+  }
+
+  .practice-teaser {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .collapse-inner {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .collapse-panel {
+    transition: none !important;
+  }
+}
